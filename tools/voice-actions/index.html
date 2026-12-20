@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فويس لمهام | محوّل الفويس نوت لاجتماع ومهام</title><meta name="description" content="حوّل الفويس نوت أو تفريغه لملخص قرارات وجدول مهام بالمسؤول والموعد النهائي.">
+<style>body{font-family:system-ui,Tahoma,Arial;background:#f4f6fb;color:#172033;margin:0}.wrap{max-width:980px;margin:auto;padding:24px}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0001}textarea{width:100%;padding:12px;border:1px solid #cfd4dc;border-radius:10px;box-sizing:border-box;font:inherit}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.ghost{background:#eef2ff;color:#3730a3}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}.muted{color:#667085;line-height:1.8}</style></head>
+<body><div class="wrap"><h1>🎙️ فويس لمهام</h1><p>الفويس نوت الطويل بيضيّع المهام؟ سجّل بصوتك من المتصفح أو الصق تفريغ التسجيل، وهنطلع القرارات والمهام بالمسؤول والموعد.</p>
+<div class="card"><p><button onclick="record()">🎤 سجّل بصوتك</button> <button class="ghost" onclick="stopRec()">وقف التسجيل</button> <span id="recStatus" class="muted"></span></p>
+<label><strong>أو الصق تفريغ الفويس نوت هنا</strong></label>
+<textarea id="input" rows="9" placeholder="قررنا نطلق العرض يوم الخميس. أحمد يجهز التصميم بكرة. سارة تبعت الأسعار للعملاء النهاردة. محمود يراجع المخزون قبل نهاية الأسبوع."></textarea>
+<p><button onclick="analyze()">طلّع المهام</button> <button class="ghost" onclick="sample()">جرّب مثال</button></p>
+<p class="muted">ملحوظة صريحة: النسخة المجانية بتسجل من المتصفح أو بتاخد تفريغ جاهز. تفريغ ملف صوتي طويل مرفوع محتاج خدمة تفريغ، وده جزء النسخة المدفوعة اللي تتربط بواتساب أو تليجرام وTrello وNotion.</p></div>
+<div class="card"><h2>📌 القرارات</h2><ul id="decisions"></ul><h2>✅ المهام</h2><div id="tasks"></div>
+<p><button onclick="share()">ابعت واتساب</button> <button class="ghost" onclick="copyReport()">انسخ</button> <button class="ghost" onclick="downloadCsv()">نزّل CSV</button></p></div>
+<p>عايزها مربوطة بجروب فريقك على واتساب أو تليجرام؟ <a href="https://github.com/MSaleh-eg">كلّمني على GitHub</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+let report='',rows=[],rec=null;
+const deadlines=['النهاردة','اليوم','بكرة','غدا','بعد بكرة','الخميس','الجمعة','السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','نهاية الأسبوع','آخر الأسبوع','نهاية الشهر','أول الشهر'];
+const taskWords=['يجهز','تبعت','يبعت','يراجع','تعمل','يعمل','تجهز','تراجع','تكلم','يكلم','يحضر','تحضر','ينشر','تنشر','يعدل','تعدل','يسلم','تسلم','يتابع','تتابع','يخلص','تخلص','يرسل','ترسل','يتصل','تتصل'];
+function sentences(){return $('input').value.split(/[.\n،؛]+/).map(s=>s.trim()).filter(s=>s.length>3)}
+function analyze(){const all=sentences();const decisions=all.filter(s=>/قررنا|اتفقنا|القرار|هنطلق|سنطلق|اعتمدنا/.test(s));
+rows=all.filter(s=>taskWords.some(w=>s.includes(w))).map(s=>{const words=s.split(/\s+/);const owner=words[0];const deadline=deadlines.find(d=>s.includes(d))||'غير محدد';return{task:s,owner,deadline}});
+$('decisions').innerHTML=decisions.map(d=>`<li>${d}</li>`).join('')||'<li>لا قرارات واضحة</li>';
+$('tasks').innerHTML=rows.length?'<table><tr><th>المهمة</th><th>المسؤول</th><th>الموعد</th></tr>'+rows.map(r=>`<tr><td>${r.task}</td><td><strong>${r.owner}</strong></td><td>${r.deadline}</td></tr>`).join('')+'</table>':'<p>لا مهام واضحة، جرّب تكتب اسم المسؤول في أول الجملة.</p>';
+report=`🎙️ ملخص الفويس نوت\n\n📌 القرارات:\n${decisions.map(d=>'• '+d).join('\n')||'لا يوجد'}\n\n✅ المهام:\n${rows.map(r=>`• ${r.task} | المسؤول: ${r.owner} | الموعد: ${r.deadline}`).join('\n')||'لا يوجد'}`}
+function sample(){$('input').value='قررنا نطلق العرض يوم الخميس. أحمد يجهز التصميم بكرة. سارة تبعت الأسعار للعملاء النهاردة. محمود يراجع المخزون قبل نهاية الأسبوع. نور تتابع التعليقات بكرة.';analyze()}
+function record(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('recStatus').textContent='المتصفح ده مش بيدعم التسجيل، الصق التفريغ.';return}
+rec=new SR();rec.lang='ar-EG';rec.continuous=true;rec.interimResults=false;
+rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){$('input').value+=' '+e.results[i][0].transcript}analyze()};
+rec.onstart=()=>$('recStatus').textContent='بسجل... اتكلم';
+rec.onend=()=>$('recStatus').textContent='وقف التسجيل';
+rec.start()}
+function stopRec(){if(rec)rec.stop()}
+function share(){if(!report)analyze();window.open('https://wa.me/?text='+encodeURIComponent(report),'_blank')}
+function copyReport(){if(!report)analyze();navigator.clipboard.writeText(report);alert('اتنسخ')}
+function downloadCsv(){if(!rows.length)analyze();const csv='المهمة,المسؤول,الموعد\n'+rows.map(r=>[r.task,r.owner,r.deadline].map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='tasks.csv';a.click()}
+</script></body></html>

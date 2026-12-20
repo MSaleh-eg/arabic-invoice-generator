@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رادار العملاء | محلل تعليقات ورسائل العملاء</title><meta name="description" content="الصق تعليقات ورسائل عملائك وهنصنفها: جاهزين للشراء، شكاوى عاجلة، وأسئلة متكررة، مع ملخص تنفيذي.">
+<style>body{font-family:system-ui,Tahoma,Arial;background:#f4f6fb;color:#172033;margin:0}.wrap{max-width:980px;margin:auto;padding:24px}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0001}textarea{width:100%;padding:12px;border:1px solid #cfd4dc;border-radius:10px;box-sizing:border-box;font:inherit}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.ghost{background:#eef2ff;color:#3730a3}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.col{border-radius:14px;padding:16px}.buy{background:#ecfdf3}.urgent{background:#fef3f2}.faq{background:#fffaeb}li{margin:8px 0;line-height:1.7}.big{font-size:22px;font-weight:900}</style></head>
+<body><div class="wrap"><h1>📡 رادار العملاء</h1><p>مئات التعليقات والرسائل؟ الصقها هنا أو ارفع ملف تصدير، وهنطلع لك مين جاهز يشتري، ومين عنده شكوى عاجلة، وإيه الأسئلة اللي بتتكرر. التحليل بيحصل على جهازك.</p>
+<div class="card"><label><strong>التعليقات والرسائل، واحدة في كل سطر</strong></label>
+<textarea id="input" rows="10" placeholder="بكام الشحن للقاهرة؟&#10;عايز أطلب اتنين، ابعتلي لينك الدفع&#10;الأوردر اتأخر أسبوع وأنا زعلان جدا&#10;متوفر مقاس كبير؟"></textarea>
+<p><input type="file" id="file" accept=".txt,.csv"> <button onclick="analyze()">حلّل دلوقتي</button> <button class="ghost" onclick="sample()">جرّب مثال</button></p></div>
+<div class="card"><p class="big" id="summary">لسه ما حللناش حاجة.</p><div class="grid">
+<div class="col buy"><h2>🛒 جاهزين للشراء</h2><ul id="buy"></ul></div>
+<div class="col urgent"><h2>🚨 شكاوى عاجلة</h2><ul id="urgent"></ul></div>
+<div class="col faq"><h2>❓ أسئلة متكررة</h2><ul id="faq"></ul></div></div>
+<p><button onclick="share()">ابعت الملخص واتساب</button> <button class="ghost" onclick="copyReport()">انسخ التقرير</button></p></div>
+<p>عايز النظام ده يشتغل لايف على صفحتك ويبعت لك تقرير يومي واتساب؟ <a href="https://github.com/MSaleh-eg">كلّمني على GitHub</a></p></div>
+<script>
+const $=id=>document.getElementById(id);
+const buyWords=['بكام','السعر','عايز اطلب','عايزة اطلب','اطلب','اشتري','لينك الدفع','الدفع','توصيل','الشحن','متوفر','موجود','احجز','طلب','اوردر','أوردر','خصم','عرض'];
+const urgentWords=['زعلان','غضبان','تأخير','اتأخر','ما وصلش','موصلش','استرجاع','ارجع','وحش','سيئ','مشكلة','عطل','مكسور','غلط','نصب','شكوى','محدش بيرد','ضروري','عاجل'];
+let report='';
+function lines(){return $('input').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function has(t,words){return words.some(w=>t.includes(w))}
+function analyze(){const all=lines();const buy=[],urgent=[],faq=[],other=[];
+all.forEach(t=>{if(has(t,urgentWords))urgent.push(t);else if(has(t,buyWords))buy.push(t);else if(t.includes('؟')||t.includes('?')||/^(هل|ازاي|إزاي|امتى|إمتى|فين|ليه|ممكن)/.test(t))faq.push(t);else other.push(t)});
+// repeated question themes
+const themes={};faq.concat(buy).forEach(t=>{buyWords.forEach(w=>{if(t.includes(w))themes[w]=(themes[w]||0)+1})});
+const top=Object.entries(themes).sort((a,b)=>b[1]-a[1]).slice(0,5);
+$('summary').textContent=`ملخص تنفيذي: ${all.length} رسالة، منها ${buy.length} فرصة شراء، ${urgent.length} شكوى عاجلة، و${faq.length} سؤال. أكتر مواضيع بتتكرر: ${top.map(x=>x[0]+' ('+x[1]+')').join('، ')||'لسه مش واضحة'}.`;
+const fill=(id,arr)=>$(id).innerHTML=arr.map(t=>`<li>${t}</li>`).join('')||'<li>لا يوجد</li>';
+fill('buy',buy);fill('urgent',urgent);fill('faq',faq);
+report=`📡 رادار العملاء\n${$('summary').textContent}\n\n🛒 جاهزين للشراء:\n${buy.map(t=>'• '+t).join('\n')||'لا يوجد'}\n\n🚨 شكاوى عاجلة:\n${urgent.map(t=>'• '+t).join('\n')||'لا يوجد'}\n\n❓ أسئلة متكررة:\n${faq.map(t=>'• '+t).join('\n')||'لا يوجد'}`}
+function sample(){$('input').value=['بكام الشحن للقاهرة؟','عايز أطلب اتنين، ابعتلي لينك الدفع','الأوردر اتأخر أسبوع وأنا زعلان جدا','متوفر مقاس كبير؟','السعر كام بعد الخصم؟','المنتج وصل مكسور وعايز استرجاع','هل في توصيل للجيزة؟','ممكن أعرف المقاسات؟'].join('\n');analyze()}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$('input').value=t;analyze()})};
+function share(){if(!report)analyze();window.open('https://wa.me/?text='+encodeURIComponent(report),'_blank')}
+function copyReport(){if(!report)analyze();navigator.clipboard.writeText(report);alert('اتنسخ التقرير')}
+</script></body></html>
