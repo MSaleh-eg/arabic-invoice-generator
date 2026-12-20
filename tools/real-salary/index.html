@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راتبك الحقيقي 🧮</title><meta name="description" content="قارن بين عرضين شغل بسعر ساعتك الفعلي بعد المواصلات وساعات الطريق، مش بالرقم اللي في العقد بس."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#17202a;min-height:100vh}
+header{color:#fff;text-align:center;padding:38px 18px 10px}header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}header p{opacity:.88;margin:0 auto;max-width:640px;line-height:1.8}
+main{max-width:860px;margin:22px auto;padding:0 16px 10px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5dbdb;border-radius:10px;font:inherit;background:#fbfcfc}input:focus,select:focus,textarea:focus{outline:2px solid #2c9c8f;border-color:transparent}
+button{background:#0e7c6f;color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}button:hover{background:#0a655a}
+button.alt{background:#eef4f3;color:#0e5a51}.result{background:#f2faf8;border:1.5px dashed #7fc8bc;border-radius:14px;padding:18px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.big{font-size:30px;font-weight:900;color:#0a655a}.muted{color:#5d6d7e;font-size:14px;line-height:1.8}
+footer{text-align:center;color:#d6eaf8;padding:8px 18px 34px;line-height:2;font-size:14px}footer a{color:#fff;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tool{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:#17202a;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tool h2{margin:6px 0}.tool p{color:#5d6d7e;line-height:1.8}.emoji{font-size:34px}
+</style></head><body>
+<header><div style="font-size:44px">🧮</div><h1>راتبك الحقيقي 🧮</h1><p>قارن بين عرضين شغل بسعر ساعتك الفعلي بعد المواصلات وساعات الطريق، مش بالرقم اللي في العقد بس.</p></header>
+<main>
+<div class="card"><h3>العرض الأول</h3><div class="grid">
+<div><label>الراتب الشهري</label><input id="s1" type="number" value="20000"></div>
+<div><label>ساعات الشغل في اليوم</label><input id="h1" type="number" value="8"></div>
+<div><label>أيام الشغل في الأسبوع</label><input id="d1" type="number" value="5"></div>
+<div><label>وقت المواصلات رايح جاي (دقيقة)</label><input id="c1" type="number" value="120"></div>
+<div><label>تكلفة المواصلات شهريًا</label><input id="t1" type="number" value="2000"></div>
+<div><label>مكافآت سنوية</label><input id="b1" type="number" value="0"></div></div>
+<h3>العرض الثاني</h3><div class="grid">
+<div><label>الراتب الشهري</label><input id="s2" type="number" value="17000"></div>
+<div><label>ساعات الشغل في اليوم</label><input id="h2" type="number" value="8"></div>
+<div><label>أيام الشغل في الأسبوع</label><input id="d2" type="number" value="5"></div>
+<div><label>وقت المواصلات رايح جاي (دقيقة)</label><input id="c2" type="number" value="20"></div>
+<div><label>تكلفة المواصلات شهريًا</label><input id="t2" type="number" value="400"></div>
+<div><label>مكافآت سنوية</label><input id="b2" type="number" value="0"></div></div>
+<button onclick="calc()">قارن العرضين</button></div>
+<div class="card"><div class="result" id="out"></div>
+<button class="alt" onclick="copyText(document.getElementById('out').innerText,this)">انسخ المقارنة</button></div>
+</main><footer>أداة مجانية من <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">MSaleh-eg</a> · <a href="../">كل الأدوات</a><br>عايز نسخة خاصة لشغلك أو مطوّر يبنيلك أداة زي دي؟ <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">كلّمني على GitHub</a></footer>
+<script>
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='اتنسخ ✅';setTimeout(()=>btn.textContent=o,1600)})}
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+
+function job(s,h,d,c,t,b){const daysMonth=d*52/12,hours=(h+c/60)*daysMonth,net=s-t+b/12;
+return{net:net,hourly:net/hours,hours:hours}}
+function calc(){const a=job(num('s1'),num('h1'),num('d1'),num('c1'),num('t1'),num('b1'));
+const b=job(num('s2'),num('h2'),num('d2'),num('c2'),num('t2'),num('b2'));
+const win=a.hourly===b.hourly?'العرضين متساويين تقريبًا في سعر الساعة.':(a.hourly>b.hourly?'🏆 العرض الأول يكسب في سعر ساعتك الحقيقي.':'🏆 العرض الثاني يكسب في سعر ساعتك الحقيقي، رغم إن راتبه ممكن يبان أقل.');
+out.innerHTML='العرض الأول: صافي شهري '+fmt(a.net)+' · سعر ساعتك الفعلي <b>'+fmt(a.hourly)+'</b> · ساعات ملتزم بيها شهريًا '+fmt(a.hours)+'\nالعرض الثاني: صافي شهري '+fmt(b.net)+' · سعر ساعتك الفعلي <b>'+fmt(b.hourly)+'</b> · ساعات ملتزم بيها شهريًا '+fmt(b.hours)+'\n\n'+win+'\n\nافتكر: الراحة، وفرص التعلم، وبيئة الشغل ليهم تمن ما بيتحسبش بالأرقام بس.';}
+calc();
+</script></body></html>

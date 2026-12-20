@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محتوى أسبوعك 📅</title><meta name="description" content="خطة محتوى ٧ أيام لنشاطك: فكرة وHook وصيغة ودعوة للتفاعل، جاهزة للنسخ والتنفيذ."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#17202a;min-height:100vh}
+header{color:#fff;text-align:center;padding:38px 18px 10px}header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}header p{opacity:.88;margin:0 auto;max-width:640px;line-height:1.8}
+main{max-width:860px;margin:22px auto;padding:0 16px 10px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5dbdb;border-radius:10px;font:inherit;background:#fbfcfc}input:focus,select:focus,textarea:focus{outline:2px solid #2c9c8f;border-color:transparent}
+button{background:#0e7c6f;color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}button:hover{background:#0a655a}
+button.alt{background:#eef4f3;color:#0e5a51}.result{background:#f2faf8;border:1.5px dashed #7fc8bc;border-radius:14px;padding:18px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.big{font-size:30px;font-weight:900;color:#0a655a}.muted{color:#5d6d7e;font-size:14px;line-height:1.8}
+footer{text-align:center;color:#d6eaf8;padding:8px 18px 34px;line-height:2;font-size:14px}footer a{color:#fff;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tool{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:#17202a;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tool h2{margin:6px 0}.tool p{color:#5d6d7e;line-height:1.8}.emoji{font-size:34px}
+</style></head><body>
+<header><div style="font-size:44px">📅</div><h1>محتوى أسبوعك 📅</h1><p>خطة محتوى ٧ أيام لنشاطك: فكرة وHook وصيغة ودعوة للتفاعل، جاهزة للنسخ والتنفيذ.</p></header>
+<main>
+<div class="card"><div class="grid">
+<div><label>نشاطك إيه؟</label><input id="biz" value="متجر منتجات طبيعية"></div>
+<div><label>جمهورك مين؟</label><input id="aud" value="ستات بيهتموا بصحتهم"></div>
+<div><label>منتجك أو خدمتك الأساسية</label><input id="prod" value="عسل طبيعي"></div>
+<div><label>هدف الأسبوع</label><select id="goal"><option>مبيعات</option><option>متابعين جدد</option><option>ثقة ومصداقية</option><option>رسائل واستفسارات</option></select></div>
+</div><button onclick="gen()">اعمل خطة الأسبوع</button></div>
+<div class="card"><div class="result" id="out"></div>
+<button class="alt" onclick="copyText(document.getElementById('out').innerText,this)">انسخ الخطة</button></div>
+</main><footer>أداة مجانية من <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">MSaleh-eg</a> · <a href="../">كل الأدوات</a><br>عايز نسخة خاصة لشغلك أو مطوّر يبنيلك أداة زي دي؟ <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">كلّمني على GitHub</a></footer>
+<script>
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='اتنسخ ✅';setTimeout(()=>btn.textContent=o,1600)})}
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+
+function gen(){const b=biz.value,a=aud.value,p=prod.value,g=goal.value;
+const days=[
+['السبت','ريلز قصير','٣ أخطاء بيقع فيها '+a+' لما يختاروا '+p+'… والثالث أخطرهم','احفظ البوست وابعته لحد يهمه'],
+['الأحد','كاروسيل تعليمي','إزاي تفرق بين '+p+' الأصلي والتقليد في ٣٠ ثانية؟','قولنا في التعليقات: كنت تعرف العلامة دي؟'],
+['الاثنين','قصة عميل','عميلة جربت '+p+' من '+b+'… وده اللي حصل بعد أسبوع','ابعت «مهتم» وهنبعتلك التفاصيل'],
+['الثلاثاء','سؤال وجواب','أكتر سؤال بيجيلنا عن '+p+'، وإجابته بصراحة من غير تجميل','اسألنا أي سؤال في التعليقات'],
+['الأربعاء','من وراء الكواليس','يوم في حياة '+b+': من أول الطلب لحد ما يوصلك','تابعنا عشان تشوف اللي جاي'],
+['الخميس','عرض الأسبوع','عشان هدفنا الأسبوع ده '+g+'، عملنا عرض خاص على '+p+' لفترة محدودة','اطلب دلوقتي قبل ما العرض يخلص'],
+['الجمعة','محتوى خفيف','لو '+p+' كان شخص، كان هيقولك إيه؟ 😄','منشن صاحبك اللي محتاج يسمع الكلام ده']];
+out.textContent='خطة أسبوع '+b+' — الهدف: '+g+'\n\n'+days.map(d=>d[0]+' ('+d[1]+')\nHook: '+d[2]+'\nCTA: '+d[3]).join('\n\n');}
+gen();
+</script></body></html>

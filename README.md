@@ -57,6 +57,17 @@ python3 -m http.server 8000
 
 لا توجد قاعدة بيانات ولا تتبع في هذه النسخة. تُحفظ المسودة في `localStorage` على جهاز المستخدم فقط.
 
+## أدوات عربية مجانية تانية
+
+كل الأدوات بتشتغل في المتصفح من غير تسجيل: **[صفحة الأدوات](https://msaleh-eg.github.io/arabic-invoice-generator/tools/)**
+
+- 💰 [سعّرها صح](https://msaleh-eg.github.io/arabic-invoice-generator/tools/pricing/) — سعر ساعتك ومشروعك كمستقل
+- 💬 [ردّها بذوق](https://msaleh-eg.github.io/arabic-invoice-generator/tools/replies/) — ردود جاهزة لمواقف العملاء المحرجة
+- 📦 [ربحك الحقيقي](https://msaleh-eg.github.io/arabic-invoice-generator/tools/cod-profit/) — ربح متجرك بعد المرتجعات والإعلانات
+- ✨ [اسم يليق](https://msaleh-eg.github.io/arabic-invoice-generator/tools/brand-name/) — أسماء براندات عربية وشعارات
+- 📅 [محتوى أسبوعك](https://msaleh-eg.github.io/arabic-invoice-generator/tools/content-week/) — خطة محتوى ٧ أيام لنشاطك
+- 🧮 [راتبك الحقيقي](https://msaleh-eg.github.io/arabic-invoice-generator/tools/real-salary/) — مقارنة عرضين شغل بسعر الساعة الفعلي
+
 ## التواصل
 
 طوّر المشروع [MSaleh-eg](https://github.com/MSaleh-eg).

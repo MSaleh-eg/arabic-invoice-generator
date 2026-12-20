@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اسم يليق ✨</title><meta name="description" content="مولّد أسماء براندات عربية مع شعارات جاهزة، حسب مجالك وذوقك. دوس تاني لو عايز دفعة جديدة."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#17202a;min-height:100vh}
+header{color:#fff;text-align:center;padding:38px 18px 10px}header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}header p{opacity:.88;margin:0 auto;max-width:640px;line-height:1.8}
+main{max-width:860px;margin:22px auto;padding:0 16px 10px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5dbdb;border-radius:10px;font:inherit;background:#fbfcfc}input:focus,select:focus,textarea:focus{outline:2px solid #2c9c8f;border-color:transparent}
+button{background:#0e7c6f;color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}button:hover{background:#0a655a}
+button.alt{background:#eef4f3;color:#0e5a51}.result{background:#f2faf8;border:1.5px dashed #7fc8bc;border-radius:14px;padding:18px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.big{font-size:30px;font-weight:900;color:#0a655a}.muted{color:#5d6d7e;font-size:14px;line-height:1.8}
+footer{text-align:center;color:#d6eaf8;padding:8px 18px 34px;line-height:2;font-size:14px}footer a{color:#fff;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tool{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:#17202a;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tool h2{margin:6px 0}.tool p{color:#5d6d7e;line-height:1.8}.emoji{font-size:34px}
+</style></head><body>
+<header><div style="font-size:44px">✨</div><h1>اسم يليق ✨</h1><p>مولّد أسماء براندات عربية مع شعارات جاهزة، حسب مجالك وذوقك. دوس تاني لو عايز دفعة جديدة.</p></header>
+<main>
+<div class="card"><div class="grid">
+<div><label>مجال المشروع</label><select id="sector">
+<option value="food">أكل ومشروبات</option><option value="fashion">أزياء وجمال</option>
+<option value="tech">تقنية وخدمات رقمية</option><option value="home">بيت وديكور</option>
+<option value="edu">تعليم وتدريب</option><option value="shop">متجر عام</option></select></div>
+<div><label>الطابع</label><select id="style">
+<option value="modern">عصري وخفيف</option><option value="luxury">فخم وراقي</option>
+<option value="playful">مرح وقريب</option><option value="heritage">تراثي وأصيل</option></select></div>
+<div><label>كلمة تحبها تكون قريبة من الاسم (اختياري)</label><input id="kw" placeholder="نور، دار، سوق…"></div>
+</div><button onclick="gen()">ولّد أسماء جديدة</button></div>
+<div class="card"><div class="result" id="out"></div>
+<button class="alt" onclick="copyText(document.getElementById('out').innerText,this)">انسخ الأسماء</button>
+<p class="muted">قبل ما تعتمد اسم، اتأكد إنه مش مستخدم كعلامة تجارية وإن الدومين وحسابات السوشيال متاحة.</p></div>
+</main><footer>أداة مجانية من <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">MSaleh-eg</a> · <a href="../">كل الأدوات</a><br>عايز نسخة خاصة لشغلك أو مطوّر يبنيلك أداة زي دي؟ <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">كلّمني على GitHub</a></footer>
+<script>
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='اتنسخ ✅';setTimeout(()=>btn.textContent=o,1600)})}
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+
+const roots={food:['طعم','لقمة','مذاق','سفرة','بهار','حلو'],fashion:['أناقة','لمسة','بريق','حرير','ورد','قمر'],
+tech:['نبض','ومضة','مدار','سحابة','ذكاء','منصة'],home:['دار','ركن','بيت','سكينة','زاوية','دفء'],
+edu:['معرفة','خطوة','أفق','نور','مهارة','طريق'],shop:['سوق','اختيار','كنز','باب','رف','وفرة']};
+const tails={modern:['لي','ها','نا','ون','ي'],luxury:[' الملكي',' الذهبي',' رويال',' بريمير',' النخبة'],
+playful:[' وبس',' يا سلام',' على طول',' الحلو',' المبهج'],heritage:[' الأصيل',' القديم',' زمان',' البلدي',' العربي']};
+const slogans=['جودة تحسها من أول مرة','صُنع بحب، ليصل إليك بثقة','اختيارك الذكي كل يوم','تجربة تستحق أن تُروى','بساطة في الشكل، قيمة في المضمون','منّا إليك، كما تحب تمامًا'];
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function gen(){const kw=document.getElementById('kw').value.trim();
+let pool=shuffle(roots[sector.value]);let names=[];
+for(let i=0;i<12;i++){let r=pool[i%pool.length];let t=tails[style.value][i%tails[style.value].length];
+let n=(kw&&i%3===0)?kw+' '+r:r+t;names.push((i+1)+'. '+n+' — «'+slogans[i%slogans.length]+'»')}
+out.textContent=names.join('\n');}
+gen();
+</script></body></html>

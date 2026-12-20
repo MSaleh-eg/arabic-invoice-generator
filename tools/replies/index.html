@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ردّها بذوق 💬</title><meta name="description" content="ردود جاهزة للمواقف المحرجة مع العملاء: تأخير دفع، طلب خصم، شغل إضافي… بذوق ومن غير ما تخسر حقك."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#17202a;min-height:100vh}
+header{color:#fff;text-align:center;padding:38px 18px 10px}header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}header p{opacity:.88;margin:0 auto;max-width:640px;line-height:1.8}
+main{max-width:860px;margin:22px auto;padding:0 16px 10px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5dbdb;border-radius:10px;font:inherit;background:#fbfcfc}input:focus,select:focus,textarea:focus{outline:2px solid #2c9c8f;border-color:transparent}
+button{background:#0e7c6f;color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}button:hover{background:#0a655a}
+button.alt{background:#eef4f3;color:#0e5a51}.result{background:#f2faf8;border:1.5px dashed #7fc8bc;border-radius:14px;padding:18px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.big{font-size:30px;font-weight:900;color:#0a655a}.muted{color:#5d6d7e;font-size:14px;line-height:1.8}
+footer{text-align:center;color:#d6eaf8;padding:8px 18px 34px;line-height:2;font-size:14px}footer a{color:#fff;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tool{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:#17202a;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tool h2{margin:6px 0}.tool p{color:#5d6d7e;line-height:1.8}.emoji{font-size:34px}
+</style></head><body>
+<header><div style="font-size:44px">💬</div><h1>ردّها بذوق 💬</h1><p>ردود جاهزة للمواقف المحرجة مع العملاء: تأخير دفع، طلب خصم، شغل إضافي… بذوق ومن غير ما تخسر حقك.</p></header>
+<main>
+<div class="card"><div class="grid">
+<div><label>الموقف</label><select id="sit">
+<option value="pay">العميل مأخر الدفع</option><option value="discount">بيطلب خصم كبير</option>
+<option value="scope">بيزود شغل بره الاتفاق</option><option value="urgent">عايز الشغل مستعجل جدًا</option>
+<option value="ghost">اختفى ومش بيرد</option><option value="revisions">تعديلات ما بتخلصش</option>
+<option value="price">مستغلي السعر</option></select></div>
+<div><label>النبرة</label><select id="tone"><option value="friendly">ودودة</option><option value="firm">حاسمة بذوق</option><option value="final">أخيرة وواضحة</option></select></div>
+<div><label>اسم العميل (اختياري)</label><input id="name" placeholder="أستاذ أحمد"></div>
+<div><label>المبلغ أو المشروع (اختياري)</label><input id="detail" placeholder="مستحقات مشروع الهوية"></div>
+</div><button onclick="gen()">اكتبلي الرد</button></div>
+<div class="card"><div class="result" id="out">اختار الموقف ودوس «اكتبلي الرد».</div>
+<button class="alt" onclick="copyText(document.getElementById('out').innerText,this)">انسخ الردود</button></div>
+</main><footer>أداة مجانية من <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">MSaleh-eg</a> · <a href="../">كل الأدوات</a><br>عايز نسخة خاصة لشغلك أو مطوّر يبنيلك أداة زي دي؟ <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">كلّمني على GitHub</a></footer>
+<script>
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='اتنسخ ✅';setTimeout(()=>btn.textContent=o,1600)})}
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+
+const T={
+pay:{friendly:'أهلًا {name}، حبيت أتابع معاك بخصوص {detail}. لو التحويل تم، ابعتلي الإيصال وأنا أأكد الاستلام. شكرًا لذوقك 🌷',firm:'أهلًا {name}، {detail} لسه ما وصلتش، وده بيأثر على ترتيب شغلي. ياريت يتم التحويل النهاردة، وأنا جاهز أكمل معاك فورًا بعدها.',final:'أهلًا {name}، دي آخر متابعة بخصوص {detail}. لو ما تمش الدفع خلال يومين، هضطر أوقف الشغل الحالي لحد ما يتم التسوية.'},
+discount:{friendly:'أنا مقدّر رغبتك في تقليل التكلفة يا {name}. أقدر أظبط نطاق الشغل على ميزانيتك، لكن نفس الشغل بنفس الجودة صعب ينزل عن السعر ده.',firm:'السعر ده محسوب على الوقت والمجهود الفعلي يا {name}، فمش هقدر أنزل عنه. اللي أقدر أعمله إني أقلل بنود معينة ونوصل لرقم يناسبك.',final:'آخر رقم أقدر أوصله هو المعروض عليك يا {name}. لو مناسبك نبدأ، ولو لأ، أتمنالك كل التوفيق.'},
+scope:{friendly:'فكرة حلوة يا {name}، ودي إضافة بره الاتفاق الأصلي. أبعتلك تكلفتها ووقتها، ولو وافقت نضيفها على طول.',firm:'الطلب ده خارج نطاق {detail} المتفق عليه. هحسبه كبند إضافي قبل ما أبدأ فيه، عشان كل حاجة تبقى واضحة لينا احنا الاتنين.',final:'مش هقدر أنفذ الإضافة دي ضمن الاتفاق الحالي يا {name}. تنفيذها محتاج اتفاق وتكلفة منفصلة.'},
+urgent:{friendly:'أقدر أقدّم معاد التسليم يا {name}، بس ده هيحتاج أعيد ترتيب شغلي، فهيكون فيه رسوم استعجال. لو مناسبك أبدأ فورًا.',firm:'التسليم المستعجل ممكن مقابل رسوم إضافية يا {name}، لأن معناه تأجيل شغل تاني ملتزم بيه.',final:'المعاد ده مش متاح عندي يا {name} حتى مع رسوم الاستعجال. أقرب معاد أقدر ألتزم بيه هبعتهولك دلوقتي.'},
+ghost:{friendly:'أهلًا {name}، حبيت أطمن عليك وأعرف تحب نكمل {detail} ولا نأجله؟ أنا جاهز في الوقت اللي يناسبك.',firm:'أهلًا {name}، محتاج ردك بخصوص {detail} عشان أرتب جدول شغلي. لو المشروع اتأجل، قولي بس وأنا أظبط مواعيدي.',final:'أهلًا {name}، هعتبر عدم الرد إن المشروع متوقف حاليًا، وهحرر المعاد المحجوز لشغل تاني. لو حبيت نرجع نكمل بعدين، أهلًا بيك في أي وقت.'},
+revisions:{friendly:'تمام يا {name}، هعمل التعديلات دي. بس حابب أوضح إننا قربنا نخلص جولات التعديل المتفق عليها، فجمعلي باقي ملاحظاتك مرة واحدة.',firm:'احنا عدينا عدد التعديلات المتفق عليه في {detail} يا {name}. أي جولة إضافية هتتحسب بتكلفة منفصلة.',final:'التعديلات الإضافية هتتوقف لحد ما نتفق على تكلفتها يا {name}، عشان المشروع ما يفضلش مفتوح من غير نهاية.'},
+price:{friendly:'أنا فاهم إن الرقم ممكن يبان كبير يا {name}، بس هو مقابل نتيجة ووقت والتزام بالتسليم، مش مجرد تنفيذ. أقدر أشرحلك البنود بند بند.',firm:'السعر ده هو تكلفة الشغل بجودة تليق بيك يا {name}. لو الميزانية أقل، نقلل النطاق بدل ما نقلل الجودة.',final:'مش هقدر أنفذ {detail} بأقل من السعر المعروض يا {name}. لو قررت تبدأ، أنا جاهز.'}};
+function gen(){const name=document.getElementById('name').value||'حضرتك',detail=document.getElementById('detail').value||'المشروع';
+const base=T[sit.value][tone.value].replaceAll('{name}',name).replaceAll('{detail}',detail);
+out.textContent=base+'\n\n— نسخة أقصر —\n'+base.split('،')[0]+'، '+detail+' محتاج قرارك عشان نكمل. شكرًا لوقتك.';}
+gen();
+</script></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سعّرها صح 💰</title><meta name="description" content="احسب سعر ساعتك وسعر المشروع من دخلك المستهدف ومصاريفك، من غير ما تظلم نفسك ولا تخسر العميل."><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#17202a;min-height:100vh}
+header{color:#fff;text-align:center;padding:38px 18px 10px}header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}header p{opacity:.88;margin:0 auto;max-width:640px;line-height:1.8}
+main{max-width:860px;margin:22px auto;padding:0 16px 10px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5dbdb;border-radius:10px;font:inherit;background:#fbfcfc}input:focus,select:focus,textarea:focus{outline:2px solid #2c9c8f;border-color:transparent}
+button{background:#0e7c6f;color:#fff;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}button:hover{background:#0a655a}
+button.alt{background:#eef4f3;color:#0e5a51}.result{background:#f2faf8;border:1.5px dashed #7fc8bc;border-radius:14px;padding:18px;line-height:2;white-space:pre-wrap;word-break:break-word}
+.big{font-size:30px;font-weight:900;color:#0a655a}.muted{color:#5d6d7e;font-size:14px;line-height:1.8}
+footer{text-align:center;color:#d6eaf8;padding:8px 18px 34px;line-height:2;font-size:14px}footer a{color:#fff;font-weight:800}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tool{background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:#17202a;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tool h2{margin:6px 0}.tool p{color:#5d6d7e;line-height:1.8}.emoji{font-size:34px}
+</style></head><body>
+<header><div style="font-size:44px">💰</div><h1>سعّرها صح 💰</h1><p>احسب سعر ساعتك وسعر المشروع من دخلك المستهدف ومصاريفك، من غير ما تظلم نفسك ولا تخسر العميل.</p></header>
+<main>
+<div class="card"><div class="grid">
+<div><label>عايز تكسب كام في الشهر؟</label><input id="target" type="number" value="30000"></div>
+<div><label>مصاريفك الشهرية (أدوات، نت، مكتب…)</label><input id="expenses" type="number" value="5000"></div>
+<div><label>ساعات شغل فعلي بتتباع في اليوم</label><input id="hours" type="number" value="5"></div>
+<div><label>أيام شغل في الشهر</label><input id="days" type="number" value="20"></div>
+<div><label>المشروع ده هياخد كام ساعة؟</label><input id="project" type="number" value="20"></div>
+<div><label>هامش أمان وتعديلات %</label><input id="buffer" type="number" value="20"></div>
+<div><label>عمولة منصة / ضرايب %</label><input id="fee" type="number" value="10"></div>
+</div><button onclick="calc()">احسب سعري</button></div>
+<div class="card"><div class="result" id="out">دوس «احسب سعري» وهقولك الرقم اللي ما تنزلش عنه، والرقم اللي تعرضه على العميل.</div>
+<button class="alt" onclick="copyText(document.getElementById('out').innerText,this)">انسخ النتيجة</button></div>
+</main><footer>أداة مجانية من <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">MSaleh-eg</a> · <a href="../">كل الأدوات</a><br>عايز نسخة خاصة لشغلك أو مطوّر يبنيلك أداة زي دي؟ <a href="https://github.com/MSaleh-eg" target="_blank" rel="noopener">كلّمني على GitHub</a></footer>
+<script>
+function copyText(t,btn){navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='اتنسخ ✅';setTimeout(()=>btn.textContent=o,1600)})}
+const fmt=n=>Math.round(n).toLocaleString('ar-EG');
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+
+function calc(){const need=num('target')+num('expenses'),billable=num('hours')*num('days');
+if(!billable){out.textContent='دخّل ساعات وأيام الشغل الأول.';return}
+const base=need/billable,loaded=base*(1+num('buffer')/100)/(1-Math.min(num('fee'),90)/100);
+const proj=loaded*num('project'),walk=base*num('project');
+out.innerHTML='سعر ساعتك الحقيقي: <span class="big">'+fmt(loaded)+'</span>\nسعر المشروع اللي تعرضه: '+fmt(proj)+'\nأقل رقم تقبله من غير ما تخسر: '+fmt(walk)+'\nسعر يومك: '+fmt(loaded*num('hours'))+'\n\nجملة تقولها للعميل:\n«بناءً على حجم الشغل والوقت المطلوب، تكلفة المشروع '+fmt(proj)+'، وده شامل التعديلات المتفق عليها والتسليم في الموعد.»';}
+calc();
+</script></body></html>
