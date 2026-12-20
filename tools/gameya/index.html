@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جمعيتنا | تنظيم الجمعيات بين الناس</title><meta name="description" content="نظّم جمعيتك: الأعضاء، ترتيب القبض، جدول الشهور، مين دفع ومين لسه، وتذكير واتساب.">
+<style>body{font-family:system-ui,Tahoma,Arial;background:#f4f6fb;color:#172033;margin:0}.wrap{max-width:920px;margin:auto;padding:24px}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0001}label{display:block;margin:10px 0 4px;font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid #cfd4dc;border-radius:10px;box-sizing:border-box}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.ghost{background:#eef2ff;color:#3730a3}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}.big{font-size:22px;font-weight:900}.muted{color:#667085}</style></head>
+<body><div class="wrap"><h1>🤝 جمعيتنا</h1><p>لو انت اللي بتدير الجمعية أو مشترك فيها، حط الناس وترتيب القبض، وتابع مين دفع ومين لسه. بياناتك على جهازك بس.</p>
+<div class="card"><div class="grid">
+<div><label>اسم الجمعية</label><input id="title" value="جمعية الأصحاب"></div>
+<div><label>دورك</label><select id="role"><option>أنا اللي بديرها</option><option>أنا مشترك فيها</option></select></div>
+<div><label>قيمة السهم الشهري</label><input id="amount" type="number" min="0" value="1000"></div>
+<div><label>العملة</label><select id="cur"><option>ج.م</option><option>ر.س</option><option>د.إ</option><option>د.ك</option></select></div>
+<div><label>شهر البداية</label><input id="start" type="month"></div>
+<div><label>يوم الدفع كل شهر</label><input id="payday" type="number" min="1" max="28" value="1"></div>
+</div>
+<label>الأعضاء بترتيب القبض، اسم في كل سطر</label>
+<textarea id="members" rows="6" placeholder="أحمد&#10;سارة&#10;محمود&#10;نور"></textarea>
+<p><button onclick="build()">اعمل الجدول</button> <button class="ghost" onclick="shuffle()">رتّب بالقرعة</button></p></div>
+<div class="card"><p class="big" id="summary"></p><div id="table"></div>
+<p><button onclick="share()">شارك الجدول واتساب</button> <button class="ghost" onclick="copyTable()">انسخ الجدول</button> <button class="ghost" onclick="window.print()">اطبع</button></p>
+<p class="muted">علّم على الشهر اللي اتدفع بالكامل، وهنحفظه على جهازك.</p></div>
+<p>عايز أداة زي دي لشغلك؟ <a href="https://github.com/MSaleh-eg">كلّمني على GitHub</a></p></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ar-EG');
+let paid=JSON.parse(localStorage.getItem('gameyaPaid')||'{}');
+function members(){return $('members').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function monthLabel(start,i){const d=new Date(start+'-01T00:00:00');d.setMonth(d.getMonth()+i);return d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}
+function build(){const m=members(),a=parseFloat($('amount').value)||0,cur=$('cur').value,start=$('start').value||new Date().toISOString().slice(0,7);
+localStorage.setItem('gameyaData',JSON.stringify({title:$('title').value,role:$('role').value,amount:a,cur,start,payday:$('payday').value,members:$('members').value}));
+if(!m.length){$('summary').textContent='حط أسماء الأعضاء الأول';$('table').innerHTML='';return}
+$('summary').textContent=`${$('title').value}: ${m.length} عضو × ${fmt(a)} ${cur} = قبض ${fmt(a*m.length)} ${cur} كل شهر`;
+$('table').innerHTML='<table><tr><th>الشهر</th><th>اللي هيقبض</th><th>القبض</th><th>اتدفع؟</th></tr>'+m.map((name,i)=>`<tr><td>${monthLabel(start,i)}، يوم ${$('payday').value}</td><td><strong>${name}</strong></td><td>${fmt(a*m.length)} ${cur}</td><td><input type="checkbox" ${paid[i]?'checked':''} onchange="paid[${i}]=this.checked;localStorage.setItem('gameyaPaid',JSON.stringify(paid))"></td></tr>`).join('')+'</table>'}
+function shuffle(){const m=members();for(let i=m.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[m[i],m[j]]=[m[j],m[i]]}$('members').value=m.join('\n');build()}
+function text(){const m=members(),a=parseFloat($('amount').value)||0,cur=$('cur').value,start=$('start').value||new Date().toISOString().slice(0,7);
+return `${$('title').value} 🤝\nسهم شهري ${fmt(a)} ${cur}، والقبض ${fmt(a*m.length)} ${cur}\n`+m.map((n,i)=>`${i+1}. ${monthLabel(start,i)}: ${n}${paid[i]?' ✅':''}`).join('\n')}
+function share(){window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank')}
+function copyTable(){navigator.clipboard.writeText(text());alert('اتنسخ الجدول')}
+const saved=JSON.parse(localStorage.getItem('gameyaData')||'null');
+if(saved){$('title').value=saved.title;$('role').value=saved.role;$('amount').value=saved.amount;$('cur').value=saved.cur;$('start').value=saved.start;$('payday').value=saved.payday;$('members').value=saved.members}
+if(!$('start').value)$('start').value=new Date().toISOString().slice(0,7);
+build();
+</script></body></html>

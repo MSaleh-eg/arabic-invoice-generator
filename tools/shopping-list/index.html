@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسوّقها صح | قائمة تسوق وميزانية</title><meta name="description" content="قائمة تسوق عربية بميزانية وحساب إجمالي ومشاركة واتساب، من غير تسجيل.">
+<style>body{font-family:system-ui,Tahoma,Arial;background:#f4f6fb;color:#172033;margin:0}.wrap{max-width:860px;margin:auto;padding:24px}h1{margin:0}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #0001}label{display:block;margin:10px 0 4px;font-weight:700}input,select{width:100%;padding:11px;border:1px solid #cfd4dc;border-radius:10px;box-sizing:border-box}.grid{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer}.ghost{background:#eef2ff;color:#3730a3}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}.total{font-size:24px;font-weight:900}.warn{color:#b42318}.ok{color:#067647}@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}}</style></head>
+<body><div class="wrap"><h1>🛒 تسوّقها صح</h1><p>قائمة تسوق بميزانية، احسب قبل ما تدفع، وشاركها واتساب. بياناتك على جهازك بس.</p>
+<div class="card"><label>ميزانية التسوق</label><input id="budget" type="number" min="0" value="1000">
+<label>العملة</label><select id="cur"><option>ج.م</option><option>ر.س</option><option>د.إ</option><option>د.ك</option></select></div>
+<div class="card"><div class="grid"><div><label>الصنف</label><input id="name" placeholder="فراخ"></div>
+<div><label>الكمية</label><input id="qty" type="number" min="0" step="any" value="1"></div>
+<div><label>سعر الوحدة</label><input id="price" type="number" min="0" step="any" placeholder="190"></div>
+<button onclick="add()">أضف</button></div>
+<p>اكتب بسرعة زي: فراخ 2 190، طماطم 60، عيش 20</p>
+<input id="quick" placeholder="فراخ 2 190، طماطم 60، عيش 20"><p><button class="ghost" onclick="quickAdd()">فكّ القائمة دي</button></p></div>
+<div class="card"><div id="list"></div><p class="total" id="total"></p><p id="status"></p>
+<p><button onclick="share()">شارك واتساب</button> <button class="ghost" onclick="copyList()">انسخ القائمة</button> <button class="ghost" onclick="resetAll()">ابدأ من جديد</button></p></div>
+<p>عايز أداة زي دي لشغلك؟ <a href="https://github.com/MSaleh-eg">كلّمني على GitHub</a></p></div>
+<script>
+let items=JSON.parse(localStorage.getItem('shoppingItems')||'[]');
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ar-EG',{maximumFractionDigits:2});
+function save(){localStorage.setItem('shoppingItems',JSON.stringify(items));render()}
+function add(){const n=$('name').value.trim(),q=parseFloat($('qty').value)||1,p=parseFloat($('price').value)||0;if(!n)return alert('اكتب اسم الصنف');items.push({n,q,p,done:false});$('name').value='';$('price').value='';save()}
+function quickAdd(){const parts=$('quick').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);parts.forEach(part=>{const nums=part.match(/[\d.]+/g)||[];const name=part.replace(/[\d.]+/g,'').trim();if(!name||!nums.length)return;let q=1,p=parseFloat(nums[nums.length-1]);if(nums.length>1)q=parseFloat(nums[0]);items.push({n:name,q,p,done:false})});$('quick').value='';save()}
+function render(){const cur=$('cur').value;let total=0;$('list').innerHTML=items.map((x,i)=>{total+=x.q*x.p;return `<div class="row"><span><input type="checkbox" ${x.done?'checked':''} onchange="items[${i}].done=this.checked;save()"> ${x.n} × ${x.q}</span><span>${fmt(x.q*x.p)} ${cur} <button class="ghost" onclick="items.splice(${i},1);save()">حذف</button></span></div>`}).join('')||'<p>لسه ما ضفتش حاجة.</p>';
+const b=parseFloat($('budget').value)||0;$('total').textContent=`الإجمالي: ${fmt(total)} ${cur}`;
+$('status').innerHTML=b? (total<=b?`<span class="ok">فاضل من الميزانية ${fmt(b-total)} ${cur}</span>`:`<span class="warn">عدّيت الميزانية بـ ${fmt(total-b)} ${cur}</span>`):''}
+function text(){const cur=$('cur').value;let total=0;const lines=items.map(x=>{total+=x.q*x.p;return `• ${x.n} × ${x.q} = ${fmt(x.q*x.p)} ${cur}`});return `قائمة التسوق 🛒\n${lines.join('\n')}\nالإجمالي: ${fmt(total)} ${cur}`}
+function share(){window.open('https://wa.me/?text='+encodeURIComponent(text()),'_blank')}
+function copyList(){navigator.clipboard.writeText(text());alert('اتنسخت')}
+function resetAll(){if(confirm('تمسح القائمة؟')){items=[];save()}}
+$('budget').oninput=render;$('cur').onchange=render;render();
+</script></body></html>
