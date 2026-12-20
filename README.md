@@ -68,11 +68,17 @@ python3 -m http.server 8000
 - 📅 [محتوى أسبوعك](https://msaleh-eg.github.io/arabic-invoice-generator/tools/content-week/) — خطة محتوى ٧ أيام لنشاطك
 - 🧮 [راتبك الحقيقي](https://msaleh-eg.github.io/arabic-invoice-generator/tools/real-salary/) — مقارنة عرضين شغل بسعر الساعة الفعلي
 
+- 🏆 [عرضك يكسب](https://msaleh-eg.github.io/arabic-invoice-generator/tools/proposal/) — عرض عميل يقنع ويبيع
+- 📄 [سيرتك في سطر](https://msaleh-eg.github.io/arabic-invoice-generator/tools/cv/) — سيرة ذاتية وعنوان لينكدإن أقوى
+- 🎙️ [اجتماعك في جيبك](https://msaleh-eg.github.io/arabic-invoice-generator/tools/meeting/) — قرارات ومهام من ملاحظات الاجتماع
+- 🏪 [مخزونك صاحي](https://msaleh-eg.github.io/arabic-invoice-generator/tools/inventory/) — نقطة إعادة طلب مخزونك
+- 📚 [مذاكرتك خطة](https://msaleh-eg.github.io/arabic-invoice-generator/tools/study/) — خطة مذاكرة لحد يوم الامتحان
+
 ## إضافات لـClaude وChatGPT 🤖
 
 نفس الأدوات موجودة كإضافات تشتغل جوه Claude وChatGPT، ومعاهم «فاتورتي» كـSkill:
 
-- **Claude Skills:** مجلد [`skills/`](skills/) — سبع أدوات: فواتير، ردود عملاء، تسعير فريلانس، ربح متاجر COD، أسماء براندات، خطة محتوى، ومقارنة رواتب
+- **Claude Skills:** مجلد [`skills/`](skills/) — ١٢ أداة: فواتير، ردود عملاء، تسعير فريلانس، ربح متاجر COD، أسماء براندات، خطة محتوى، مقارنة رواتب، عروض عملاء، سيرة ذاتية، ملخص اجتماعات، مخزون، وخطة مذاكرة
 - **ChatGPT Custom GPTs:** مجلد [`chatgpt/`](chatgpt/README.md) — كل أداة جاهزة بالاسم والوصف والتعليمات وبدايات المحادثة للنسخ في GPT Builder
 
 ## التواصل

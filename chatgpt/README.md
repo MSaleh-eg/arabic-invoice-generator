@@ -1,6 +1,6 @@
 # إضافات عربية لـClaude وChatGPT 🛠️
 
-ست أدوات عربية بره الصندوق، كل أداة موجودة بنسختين:
+إحدى عشرة أداة عربية بره الصندوق، كل أداة موجودة بنسختين:
 
 | الأداة | Claude Skill | ChatGPT (Custom GPT) |
 |---|---|---|
@@ -10,6 +10,12 @@
 | اسم يليق ✨ | [`skills/arabic-brand-names`](../skills/arabic-brand-names/SKILL.md) | [`chatgpt/arabic-brand-names`](arabic-brand-names/GPT.md) |
 | محتوى أسبوعك 📅 | [`skills/content-week-ar`](../skills/content-week-ar/SKILL.md) | [`chatgpt/content-week-ar`](content-week-ar/GPT.md) |
 | راتبك الحقيقي 🧮 | [`skills/real-salary-ar`](../skills/real-salary-ar/SKILL.md) | [`chatgpt/real-salary-ar`](real-salary-ar/GPT.md) |
+
+| عرضك يكسب 🏆 | [`skills/winning-proposal-ar`](../skills/winning-proposal-ar/SKILL.md) | [`chatgpt/winning-proposal-ar`](winning-proposal-ar/GPT.md) |
+| سيرتك في سطر 📄 | [`skills/cv-in-a-line-ar`](../skills/cv-in-a-line-ar/SKILL.md) | [`chatgpt/cv-in-a-line-ar`](cv-in-a-line-ar/GPT.md) |
+| اجتماعك في جيبك 🎙️ | [`skills/meeting-in-your-pocket-ar`](../skills/meeting-in-your-pocket-ar/SKILL.md) | [`chatgpt/meeting-in-your-pocket-ar`](meeting-in-your-pocket-ar/GPT.md) |
+| مخزونك صاحي 🏪 | [`skills/inventory-awake-ar`](../skills/inventory-awake-ar/SKILL.md) | [`chatgpt/inventory-awake-ar`](inventory-awake-ar/GPT.md) |
+| مذاكرتك خطة 📚 | [`skills/study-plan-ar`](../skills/study-plan-ar/SKILL.md) | [`chatgpt/study-plan-ar`](study-plan-ar/GPT.md) |
 
 وكمان أداة الفواتير الأصلية: [`skills/arabic-invoice`](../skills/arabic-invoice/SKILL.md) — «فاتورتي».
 
