@@ -68,6 +68,13 @@ python3 -m http.server 8000
 - 📅 [محتوى أسبوعك](https://msaleh-eg.github.io/arabic-invoice-generator/tools/content-week/) — خطة محتوى ٧ أيام لنشاطك
 - 🧮 [راتبك الحقيقي](https://msaleh-eg.github.io/arabic-invoice-generator/tools/real-salary/) — مقارنة عرضين شغل بسعر الساعة الفعلي
 
+## إضافات لـClaude وChatGPT 🤖
+
+نفس الأدوات موجودة كإضافات تشتغل جوه Claude وChatGPT، ومعاهم «فاتورتي» كـSkill:
+
+- **Claude Skills:** مجلد [`skills/`](skills/) — سبع أدوات: فواتير، ردود عملاء، تسعير فريلانس، ربح متاجر COD، أسماء براندات، خطة محتوى، ومقارنة رواتب
+- **ChatGPT Custom GPTs:** مجلد [`chatgpt/`](chatgpt/README.md) — كل أداة جاهزة بالاسم والوصف والتعليمات وبدايات المحادثة للنسخ في GPT Builder
+
 ## التواصل
 
 طوّر المشروع [MSaleh-eg](https://github.com/MSaleh-eg).
